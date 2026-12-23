@@ -2554,3 +2554,98 @@ body.home-page #contact.contact .contact-box > p.contact-area {
     font-size: 10px;
   }
 }
+
+/* New Year pricing cards */
+.new-year .price-card {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 42px 16px 78px;
+  background: #fffdfa url("../images/optimized/new-year-ume.webp") center / 100% 100% no-repeat;
+  border: 1px solid #e6d5ae;
+  box-shadow: 0 10px 30px rgba(59, 89, 78, .09);
+}
+
+.new-year .sale-tag {
+  background: #247563;
+  border: 1px solid #c6a155;
+  padding: 7px 14px;
+  font-size: clamp(12px, 4.5cqi, 15px);
+  letter-spacing: .06em;
+  word-break: keep-all;
+}
+
+.new-year .price-card h3 {
+  font-size: clamp(19px, 8cqi, 28px);
+  line-height: 1.5;
+  color: #293c37;
+}
+
+.new-year .popular-tag {
+  white-space: nowrap;
+  padding: 5px 20px;
+  top: -18px;
+}
+
+.new-year .old-price span {
+  font-size: clamp(19px, 7.6cqi, 24px);
+}
+
+.new-year .sale-badge {
+  padding: 11px 18px;
+  background: #fff9e9;
+  border: 1px solid #d6b567;
+  color: #755524;
+  font-size: clamp(15px, 6.2cqi, 19px);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.new-year .sale-badge small {
+  margin-top: 2px;
+  font-size: 1.16em;
+  color: #bb3e2e;
+}
+
+.new-year .arrow {
+  color: #be9746;
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.new-year .new-price {
+  color: #18755d;
+  font-size: clamp(27px, 12cqi, 40px);
+  line-height: 1.6;
+}
+
+.new-year .new-price span {
+  font-size: .38em;
+}
+
+.new-year .price-note {
+  font-size: clamp(12px, 4.2cqi, 13px);
+  color: #505f59;
+  margin-top: 18px;
+}
+
+.new-year .price-note strong {
+  display: block;
+  color: #247563;
+}
+
+.new-year .price-note-bottom {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #505f59;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .new-year .price-grid {
+    max-width: 420px;
+    margin-inline: auto;
+    gap: 40px;
+  }
+}
