@@ -393,7 +393,7 @@
   .info-page header .container {
     position: relative;
     height: 78px;
-    padding-inline: 22px;
+    padding-inline: 8px;
     box-sizing: border-box;
   }
 
@@ -2479,39 +2479,62 @@ body.home-page #contact.contact .contact-box > p.contact-area {
   }
 }
 
-/* Show a single label in the fixed tap-to-call button. */
-.home-page .header-phone strong,
-.info-page .header-phone strong {
-  display: none;
-}
-
+/* Keep the icon and label together inside the fixed call button. */
 .home-page .header-phone,
 .info-page .header-phone {
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
+  gap: 5px;
+  padding-inline: 12px;
+}
+
+.home-page .header-phone::before,
+.info-page .header-phone::before {
+  position: static;
+  transform: none;
+  line-height: 1;
 }
 
 .home-page .header-phone-label,
 .info-page .header-phone-label {
-  width: 100%;
+  width: auto;
   min-width: 0;
-  max-width: 100%;
   white-space: normal;
+  word-break: keep-all;
   overflow-wrap: anywhere;
   text-align: center;
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 @media (max-width: 768px) {
-  .home-page .header-phone-label,
-  .info-page .header-phone-label {
+  .home-page .header-phone,
+  .info-page .header-phone {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .home-page .header-phone-label {
     font-size: 10px;
+  }
+
+  .info-page .header-phone-label {
+    font-size: 11px;
   }
 }
 
 @media (max-width: 380px) {
-  .home-page .header-phone-label,
+  .home-page .header-phone-label {
+    font-size: 11px;
+  }
+
+  .info-page .header-phone {
+    flex-basis: 96px;
+    padding-inline: 6px;
+  }
+
   .info-page .header-phone-label {
-    font-size: 9px;
+    font-size: 10px;
   }
 }
