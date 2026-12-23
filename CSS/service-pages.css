@@ -2492,8 +2492,21 @@ body.home-page #contact.contact .contact-box > p.contact-area {
 
 .home-page .header-phone-label,
 .info-page .header-phone-label {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   font-size: 12px;
   line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .home-page .header-phone-label,
+  .info-page .header-phone-label {
+    font-size: 10px;
+  }
 }
 
 @media (max-width: 380px) {
