@@ -929,7 +929,7 @@
   transform: none;
 }
 
-/* Bring the FAQ closer to the work examples. */
+/* Service introduction */
 .home-page .service-section-title {
   max-width: 880px;
   margin: 0 auto 54px;
@@ -943,7 +943,7 @@
 
 .home-page .service-intro-lead {
   display: inline-block;
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   padding: 8px 20px;
   border: 1px solid rgba(41, 142, 170, .2);
   border-radius: 999px;
@@ -952,19 +952,34 @@
   font-size: clamp(15px, 2vw, 18px);
   font-weight: 800;
   line-height: 1.5;
+  letter-spacing: .05em;
 }
 
 .home-page .service-intro-detail {
-  max-width: 760px;
+  max-width: 42em;
   margin: 0 auto;
   color: #68777c;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.9;
   letter-spacing: .015em;
-  text-wrap: pretty;
 }
 
+.home-page .service-intro span {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 580px) {
+  .home-page .service-intro-detail span {
+    display: block;
+  }
+}
+
+/* Bring the FAQ closer to the work examples. */
 .home-page .gallery {
   padding-bottom: 44px;
 }
@@ -1024,23 +1039,24 @@
   }
 
   .home-page .service-section-title {
-    margin-bottom: 38px;
+    margin-bottom: 30px;
   }
 
   .home-page .service-intro {
     margin-top: 14px;
-    padding: 0 4px;
+    padding: 0;
   }
 
   .home-page .service-intro-lead {
-    margin-bottom: 7px;
-    padding: 7px 13px;
-    font-size: 14px;
+    width: min(100%, 460px);
+    padding: 9px 12px;
+    font-size: 15px;
   }
 
   .home-page .service-intro-detail {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: clamp(13px, 4vw, 14px);
+    line-height: 1.9;
+    letter-spacing: 0;
   }
 
   .home-page .header-phone-label {
