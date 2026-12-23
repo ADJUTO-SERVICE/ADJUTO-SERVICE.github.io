@@ -2478,3 +2478,27 @@ body.home-page #contact.contact .contact-box > p.contact-area {
     font-size: 15px !important;
   }
 }
+
+/* Show a single label in the fixed tap-to-call button. */
+.home-page .header-phone strong,
+.info-page .header-phone strong {
+  display: none;
+}
+
+.home-page .header-phone,
+.info-page .header-phone {
+  justify-content: center;
+}
+
+.home-page .header-phone-label,
+.info-page .header-phone-label {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (max-width: 380px) {
+  .home-page .header-phone-label,
+  .info-page .header-phone-label {
+    font-size: 9px;
+  }
+}
