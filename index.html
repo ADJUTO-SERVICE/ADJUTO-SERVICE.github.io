@@ -119,6 +119,42 @@
 }
 </script>
 
+<style>
+.ihin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 20px);
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  margin: 24px auto 0;
+  padding: 15px clamp(12px, 4vw, 24px);
+  background: linear-gradient(115deg, #10828d, #086b77);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #086b7726;
+  color: white;
+  text-decoration: none;
+  text-align: left;
+  line-height: 1.55;
+  font-size: clamp(14px, 4.4vw, 19px);
+  font-weight: 700;
+}
+.ihin-link small { display: block; font-size: .78em; font-weight: 500; }
+.ihin-link svg { flex: none; width: 2.55em; height: 2.55em; }
+.ihin-link::after {
+  content: "";
+  flex: none;
+  width: .52em;
+  height: .52em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin: 0 .2em 0 auto;
+}
+.ihin-link:hover { filter: brightness(.93); }
+.ihin-link:focus-visible { outline: 3px solid #075761; outline-offset: 4px; }
+</style>
 </head>
 
 <body class="home-page">
@@ -703,6 +739,16 @@
         <div class="price-note-bottom">
             ※掲載料金は目安となります。無料のお見積り後、正式な金額をご提示いたします。
         </div>
+
+        <a class="ihin-link" href="ihin-price.html">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#087781" stroke-width="2" stroke-linecap="round">
+                <circle cx="24" cy="24" r="24" fill="white" stroke="none"/>
+                <rect x="14" y="10" width="20" height="28" rx="3"/>
+                <rect x="18" y="14" width="12" height="5" rx="1" fill="#dcf4ee"/>
+                <path d="M19 24h.2m4.8 0h.2m4.8 0h.2M19 29h.2m4.8 0h.2m4.8 0v4M19 33h.2m4.8 0h.2" stroke-width="2.6"/>
+            </svg>
+            <span><small>遺品整理の間取り別料金表</small>料金シミュレーション</span>
+        </a>
 
     </div>
 
