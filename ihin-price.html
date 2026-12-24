@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>遺品整理の料金目安・料金シミュレーション｜ADJUTO SERVICE（アジュートサービス）</title>
-  <meta name="description" content="遺品整理の間取り別の税込料金、作業人数、時間を一覧でご案内します。1Kから4LDKまで、買取金額を差し引いた目安も試算できます。">
+  <meta name="description" content="遺品整理の間取り別の税込料金、作業人数、時間を一覧でご案内します。1Kから4LDKまで、間取りを選ぶと料金の目安を確認できます。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://adjuto-service.github.io/ihin-price.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ADJUTO SERVICE（アジュートサービス）">
   <meta property="og:title" content="遺品整理の料金目安・料金シミュレーション｜ADJUTO SERVICE（アジュートサービス）">
-  <meta property="og:description" content="遺品整理の間取り別の税込料金、作業人数、時間を一覧でご案内します。1Kから4LDKまで、買取金額を差し引いた目安も試算できます。">
+  <meta property="og:description" content="遺品整理の間取り別の税込料金、作業人数、時間を一覧でご案内します。1Kから4LDKまで、間取りを選ぶと料金の目安を確認できます。">
   <meta property="og:url" content="https://adjuto-service.github.io/ihin-price.html">
   <meta property="og:image" content="https://adjuto-service.github.io/images/optimized/987654.webp">
   <meta property="og:image:alt" content="ADJUTO SERVICEのサービス紹介">
@@ -36,7 +36,7 @@
     .estate h2 svg { width:1.2em; fill:none; stroke:#167b82; stroke-width:1.8; stroke-linecap:round }
     .estate .sim-box { display:grid; grid-template-columns:1.15fr 1fr; gap:28px; padding:clamp(16px,3vw,32px); border:1px solid #cae6e2; border-radius:20px; box-shadow:0 8px 28px #2864640e }
     .estate fieldset { border:0; min-width:0 }
-    .estate legend, .estate .buy-label { font-size:1rem; font-weight:700; margin-bottom:9px }
+    .estate legend { font-size:1rem; font-weight:700; margin-bottom:9px }
     .estate .layouts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
     .estate .layouts label { position:relative; cursor:pointer }
     .estate input[type=radio] { position:absolute; opacity:0; width:100%; height:100%; cursor:pointer; top:0; left:0 }
@@ -44,17 +44,11 @@
     .estate .layouts label:hover span { border-color:#08767d }
     .estate input:checked + span { background:#107880; color:white; border-color:#107880; box-shadow:0 3px 7px #12747630 }
     .estate input:focus-visible + span { outline:3px solid #e99833; outline-offset:1px }
-    .estate .buy-label { display:block; margin-top:18px }
-    .estate .buy-label span { font-size:.75rem; margin-left:10px; background:#ebf5ee; color:#406952; padding:3px 8px; border-radius:5px }
-    .estate .yen { display:flex; gap:10px; align-items:center }
-    .estate #buy { width:100%; min-width:0; text-align:right; border:1px solid #aecfce; border-radius:9px; padding:10px 14px; font-size:18px }
-    .estate #buy[aria-invalid=true] { border-color:#b63829 }
-    .estate #hint, .estate .note, .estate #detail { margin-top:8px; font-size:.88rem; line-height:1.65; color:#506568 }
+    .estate .note { margin-top:8px; font-size:.88rem; line-height:1.65; color:#506568 }
     .estate .note { margin-top:16px }
     .estate .output { background:linear-gradient(135deg,#e8f7fa,#f2f9ed); border-radius:15px; text-align:center; display:flex; flex-direction:column; justify-content:center; padding:24px 12px }
     .estate #total-title { font-weight:bold; color:#295459; font-size:.95rem }
     .estate #amount { color:#076966; font-size:clamp(1.9rem,7vw,2.6rem); line-height:1.4; margin-top:5px }
-    .estate #amount.message { font-size:1.2rem }
     .estate dl { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #bfded7; padding-top:14px; margin-top:16px }
     .estate dl div + div { border-left:1px solid #bfded7 }
     .estate dt { color:#465d60; font-size:.86rem }
@@ -127,14 +121,10 @@
                 <label><input type="radio" name="layout" value="4LDK"><span>4LDK</span></label>
               </div>
             </fieldset>
-            <label class="buy-label" for="buy">買取金額<span>任意</span></label>
-            <div class="yen"><input id="buy" inputmode="numeric" type="text" autocomplete="off" placeholder="0" aria-describedby="hint"><span>円</span></div>
-            <p id="hint">買取額が分かる場合は、料金から差し引いて試算できます。</p>
           </div>
           <div class="output" role="status" aria-atomic="true">
             <p id="total-title"></p>
             <strong id="amount"></strong>
-            <p id="detail"></p>
             <dl>
               <div><dt>作業人数</dt><dd id="staff"></dd></div>
               <div><dt>作業時間</dt><dd id="hours"></dd></div>
@@ -158,7 +148,7 @@
             <tr data-yen="150000"><th scope="row">4LDK</th><td>150,000円〜</td><td>3〜4名</td><td>要相談</td></tr>
           </tbody>
         </table>
-        <p class="note">料金は買取額を差し引く前の目安です。3DK・3LDK・4LDKの作業時間は、お見積りの際にご案内します。</p>
+        <p class="note">3DK・3LDK・4LDKの作業時間は、お見積りの際にご案内します。</p>
         <div class="scope">
           <div><h3>基本料金に含まれる作業</h3><p>仕分け、搬出、運搬、処分費、簡易清掃</p></div>
           <div><h3>別料金になる作業</h3><p>階段での搬出、ご供養、草木の伐採など</p></div>
@@ -202,7 +192,6 @@
   <script>
     (() => {
       const sim = document.getElementById('sim');
-      const buy = document.getElementById('buy');
       const rows = Array.from(document.querySelectorAll('#rates tbody tr'));
       const put = (id, value) => { document.getElementById(id).textContent = value; };
       const yen = value => value.toLocaleString('ja-JP') + '円';
@@ -214,17 +203,8 @@
         const base = Number(selected.dataset.yen);
         put('staff', selected.cells[2].textContent);
         put('hours', selected.cells[3].textContent);
-        const raw = buy.value.normalize('NFKC').trim();
-        const credit = Number(raw.replaceAll(',', ''));
-        const ok = !raw || (/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw) && Number.isSafeInteger(credit));
-        buy.setAttribute('aria-invalid', String(!ok));
-        put('total-title', layout + (ok && credit > 0 ? ' の買取差引後の目安（税込）' : ' の料金目安（税込）'));
-        const result = document.getElementById('amount');
-        result.classList.toggle('message', !ok || credit >= base);
-        result.textContent = !ok ? '入力をご確認ください' : credit >= base ? '個別にお見積り' : yen(base - credit) + '〜';
-        put('detail', !ok ? '買取金額は0以上の整数で入力してください。'
-          : credit >= base ? '買取額が基本料金の目安以上です。精算額は査定とお見積りの後にご案内します。'
-          : credit ? '基本料金 ' + yen(base) + ' − 買取 ' + yen(credit) : '買取額を差し引く前の金額です。');
+        put('total-title', layout + ' の料金目安（税込）');
+        put('amount', yen(base) + '〜');
       }
       sim.addEventListener('input', update);
       window.addEventListener('pageshow', update);
