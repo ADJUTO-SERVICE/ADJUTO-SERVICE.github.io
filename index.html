@@ -121,6 +121,7 @@
 </script>
 
 <style>
+.service-photo { display: block; }
 #price.new-year { padding-bottom: 0; }
 #price + #flow { padding-top: 0; }
 .ihin-link {
@@ -167,7 +168,7 @@
 <div class="container">
 
 <a href="#" class="logo">
-    <img src="images/5566.png" alt="ADJUTO SERVICE（アジュートサービス）">
+    <picture><source type="image/webp" srcset="images/optimized/logo-5566.webp"><img width="1254" height="1254" src="images/5566.png" alt="ADJUTO SERVICE（アジュートサービス）"></picture>
 </a>
 <div class="header-actions">
     <a href="contact.html" class="header-contact">お問い合わせ</a>
@@ -509,7 +510,10 @@
 
             <article class="service-card">
 
-                <img src="images/optimized/6666.webp" loading="lazy" decoding="async" alt="遺品を丁寧に仕分ける作業員">
+                <picture class="service-photo">
+                    <source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    <img src="images/optimized/6666.webp" loading="lazy" decoding="async" alt="遺品を丁寧に仕分ける作業員">
+                </picture>
 
                 <div class="service-body">
 
@@ -528,7 +532,10 @@
 
             <article class="service-card">
 
-                <img src="images/optimized/Codex 画像 2026年9月3日 21_46_16.webp" loading="lazy" decoding="async" alt="ご家族と相談する生前整理のスタッフ">
+                <picture class="service-photo">
+                    <source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    <img src="images/optimized/Codex 画像 2026年9月3日 21_46_16.webp" loading="lazy" decoding="async" alt="ご家族と相談する生前整理のスタッフ">
+                </picture>
 
                 <div class="service-body">
 
@@ -547,7 +554,10 @@
 
             <article class="service-card">
 
-                <img src="images/optimized/Codex 画像 2026年9月3日 21_50_42.webp" loading="lazy" decoding="async" alt="整理後の明るい空き家の室内">
+                <picture class="service-photo">
+                    <source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    <img src="images/optimized/Codex 画像 2026年9月3日 21_50_42.webp" loading="lazy" decoding="async" alt="整理後の明るい空き家の室内">
+                </picture>
 
                 <div class="service-body">
 
@@ -565,7 +575,10 @@
 
             <article class="service-card">
 
-                <img src="images/optimized/Codex 画像 2026年9月3日 21_50_4286.webp" loading="lazy" decoding="async" alt="家具を丁寧に搬出する作業員">
+                <picture class="service-photo">
+                    <source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    <img src="images/optimized/Codex 画像 2026年9月3日 21_50_4286.webp" loading="lazy" decoding="async" alt="家具を丁寧に搬出する作業員">
+                </picture>
 
                 <div class="service-body">
 
@@ -584,7 +597,10 @@
 
             <article class="service-card">
 
-                <img src="images/optimized/buyback-appraisal.webp" loading="lazy" decoding="async" alt="家具や家電、貴金属を確認する不用品買取の査定スタッフ">
+                <picture class="service-photo">
+                    <source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    <img src="images/optimized/buyback-appraisal.webp" loading="lazy" decoding="async" alt="家具や家電、貴金属を確認する不用品買取の査定スタッフ">
+                </picture>
 
                 <div class="service-body">
 
@@ -1127,7 +1143,7 @@
         </nav>
 
         <div class="footer-logo">
-<img src="images/5555.png" alt="ADJUTO SERVICE">
+<img src="images/5555.png" width="2172" height="724" loading="lazy" decoding="async" alt="ADJUTO SERVICE">
 
 
         <p class="footer-permit">古物商許可番号：東京都公安委員会　<span class="permit-number">第301111906776号</span></p></div>
@@ -1160,6 +1176,44 @@
 
 </footer>
 
+<script>
+// 画面の手前で写真を読み込む。スクリプト無効時は img の標準の遅延読み込みを使う。
+(() => {
+    const photos = document.querySelectorAll('.service-photo');
+    function loadPhoto(picture) {
+        const source = picture.querySelector('source');
+        if (!source) return;
+        picture.querySelector('img').loading = 'eager';
+        source.remove();
+    }
+
+    if (!('IntersectionObserver' in window)) {
+        photos.forEach(loadPhoto);
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                observer.unobserve(entry.target);
+                loadPhoto(entry.target);
+            }
+        }
+    }, { rootMargin: '1000px 0px' });
+    // 「サービス」へ直接移動する場合はスクロール完了を待たない。
+    function loadFirstRow() {
+        for (const photo of Array.from(photos).slice(0, 2)) {
+            observer.unobserve(photo);
+            loadPhoto(photo);
+        }
+    }
+    photos.forEach(photo => observer.observe(photo));
+    if (location.hash === '#service') loadFirstRow();
+    document.querySelectorAll('a[href="#service"]').forEach(link => {
+        link.addEventListener('click', loadFirstRow, { once: true });
+    });
+    window.addEventListener('beforeprint', () => photos.forEach(loadPhoto));
+})();
+</script>
 <script src="js/script.js"></script>
 
 </body>
