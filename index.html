@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="CSS/hero-relief.css?v=1">
 <link rel="stylesheet" href="CSS/truck-pricing.css?v=1">
 <link rel="stylesheet" href="CSS/showcase.css?v=1">
+<link rel="stylesheet" href="CSS/home-contact.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -992,41 +993,49 @@
 
 
 
-<section id="contact" class="contact">
-
-    <div class="container">
-
-        <div class="contact-box">
-
-            <p class="contact-sub">
-    CONTACT
-</p>
-
-<h2>
-    まずはお気軽にご相談ください
-</h2>
-
-<p>
-    「どうしたらいい？」からでも大丈夫です。<br>
-    遺品整理・生前整理・空き家整理・不用品回収など、<br>
-    お困りのことがございましたら、まずはお気軽にご相談ください。
-</p>
-
-<p class="contact-area">
-    関東圏対応｜無料見積り
-</p>
-
-            <div class="contact-buttons">
-                <a href="tel:080-7120-4974" class="btn phone-cta contact-cta">📞 お電話はこちら<br><small>080-7120-4974</small></a>
-                <a href="https://lin.ee/5PugXW8t" class="btn line-cta contact-cta"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.58 2 10c0 2.37 1.28 4.49 3.31 5.91L4.5 20l4.47-2.32c.96.21 1.98.32 3.03.32 5.52 0 10-3.58 10-8S17.52 2 12 2Z"/><text x="5.1" y="12.1">LINE</text></svg> LINEで相談</a>
-                <a href="contact.html#contact-form" class="btn contact-form-cta contact-cta">お問い合わせはこちら</a>
-                <a href="contact.html#contact-form" class="btn estimate-cta contact-cta">無料見積</a>
+<section id="contact" class="home-estimate" aria-labelledby="estimate-title">
+    <div class="estimate-layout">
+        <div class="estimate-visual">
+            <img src="images/optimized/estimate-yokohama.webp" width="1484" height="1060"
+                 loading="lazy" decoding="async" alt="">
+            <div class="estimate-copy">
+                <h2 id="estimate-title">ご相談・無料見積り</h2>
+                <p class="estimate-question">片付け、<br><span>いくらかかる？</span></p>
+                <p class="estimate-tip">お部屋はそのままで大丈夫。<br>まずはお写真を一枚。</p>
             </div>
-
         </div>
 
+        <div class="estimate-options">
+            <div class="estimate-links">
+                <a class="estimate-line" href="https://lin.ee/5PugXW8t">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="currentColor" d="M46 21c0-10-10-18-22-18S2 11 2 21c0 9 8 16 19 17 2 .3 2 1 1.5 3.5L22 44c-.2 1.1.6 1.4 2.1.8C31 42 46 32 46 21Z"/>
+                        <path fill="none" stroke="#00883b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M10 17v8h5m3-8v8m4 0v-8l6 8v-8m10 0h-6v8h6m-6-4h5"/>
+                    </svg>
+                    <span>LINEで無料見積り<small>写真を送って料金の目安を確認</small></span>
+                </a>
+                <a class="estimate-phone" href="tel:080-7120-4974">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M5.1 2.2c.9-.5 1.8-.2 2.3.6l2.3 4c.5.8.4 1.5-.3 2.2l-1.7 1.6a14.8 14.8 0 0 0 5.7 5.7l1.6-1.7c.7-.7 1.4-.8 2.2-.3l4 2.3c.8.5 1.1 1.4.6 2.3l-1.2 1.8c-.9 1.3-2.5 1.6-4.4 1.1C9.5 20 4 14.5 2.2 7.8c-.5-1.9-.2-3.5 1.1-4.4z"/>
+                    </svg>
+                    <span>電話で相談<small>24時間受付</small></span>
+                </a>
+                <a class="estimate-form" href="contact.html#contact-form">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="1.5" y="4" width="21" height="16" rx="2"/>
+                        <path d="m2 6 10 7 10-7"/>
+                    </svg>
+                    <span>フォーム<small>お問い合わせ</small></span>
+                </a>
+            </div>
+            <p class="estimate-region">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 23S3 13.9 3 10a9 9 0 0 1 18 0c0 4-9 13-9 13Zm0-9a4 4 0 1 0 0-8 4 4 0 1 0 0 8Z"/>
+                </svg>
+                東京・神奈川・千葉・埼玉・茨城
+            </p>
+        </div>
     </div>
-
 </section>
 
 </main>
@@ -1129,6 +1138,25 @@
 </script>
 <script src="js/script.js"></script>
 <script src="js/work-examples.js?v=1"></script>
+<script>
+// 画面端の「トップへ戻る」が相談ボタンと重なる間だけ退避する。
+document.addEventListener('DOMContentLoaded', () => {
+    const topButton = document.querySelector('.top-btn');
+    const panel = document.querySelector('.estimate-layout');
+    if (!topButton || !panel) return;
+
+    function avoidOverlap() {
+        const button = topButton.getBoundingClientRect();
+        const area = panel.getBoundingClientRect();
+        const overlaps = button.right > area.left && button.left < area.right &&
+            button.bottom > area.top && button.top < area.bottom;
+        topButton.style.visibility = overlaps ? 'hidden' : '';
+    }
+    avoidOverlap();
+    window.addEventListener('scroll', avoidOverlap, { passive: true });
+    window.addEventListener('resize', avoidOverlap);
+});
+</script>
 
 </body>
 </html>
