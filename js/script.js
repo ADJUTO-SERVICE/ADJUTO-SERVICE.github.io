@@ -80,5 +80,5 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", schedulePosition);
     document.addEventListener("toggle", schedulePosition, true);
     window.addEventListener("pageshow", schedulePosition);
-    schedulePosition();
+    positionButton();
 });

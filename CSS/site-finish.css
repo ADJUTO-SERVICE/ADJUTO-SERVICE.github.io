@@ -397,6 +397,7 @@ body footer.site-end { padding: 0; }
   padding: clamp(13px,3.4vw,18px) clamp(11px,3.4vw,24px);
 }
 .answers summary::-webkit-details-marker { display: none; }
+.answer > summary > span { word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
 .answer > summary::before {
   content: "Q";
   color: white;
